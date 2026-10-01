@@ -28,7 +28,6 @@ path: /spread/brakeman-snap
 exclude:
   - .git
   - .github
-  - brakeman*.snap
 
 environment:
   SNAP: brakeman
@@ -36,6 +35,7 @@ environment:
   CHANNEL/latest_candidate: latest/candidate
   CHANNEL/latest_beta: latest/beta
   CHANNEL/latest_edge: latest/edge
+  CHANNEL/local: local
 
 suites:
   tests/:
@@ -55,7 +55,11 @@ suites:
       git clone https://github.com/presidentbeef/brakeman.git
 
     prepare-each: |
-      snap install $SNAP --channel $CHANNEL
+      if [ "$CHANNEL" = local ]; then
+        snap install --classic --dangerous $SPREAD_PATH/brakeman_*.snap
+      else
+        snap install $SNAP --channel $CHANNEL
+      fi
 
     restore-each: |
       snap remove $SNAP
