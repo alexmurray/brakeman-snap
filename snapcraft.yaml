@@ -1,5 +1,5 @@
 name: brakeman
-version: 8.1.0
+version: 8.1.1
 base: core24
 summary: Ruby on Rails security vulnerability static analysis tool
 adopt-info: brakeman
@@ -60,7 +60,7 @@ parts:
   reline:
     plugin: dump
     source: https://github.com/ruby/reline.git
-    source-tag: v0.6.3
+    source-tag: v0.7.0
     build-packages:
       - libffi-dev
       - ruby
@@ -79,7 +79,7 @@ parts:
   prism:
     plugin: dump
     source: https://github.com/ruby/prism.git
-    source-tag: v1.9.0
+    source-tag: v2.1.0
     build-packages:
       - libyaml-dev
       - ruby
